@@ -6,7 +6,6 @@ export const SITE = {
   motto: 'Move to Change',
   phones: [
     { label: '07 77 27 14 15', tel: '+2250777271415' },
-    { label: '01 70 31 76 59', tel: '+2250170317659' },
     { label: '07 68 07 76 89', tel: '+2250768077689' },
   ],
   // Numéro WhatsApp qui reçoit commandes, inscriptions et messages. À CONFIRMER avec le client.

@@ -31,7 +31,7 @@ export const DOCUMENTS = [
 
 export type Month = { m: string; y: string; formation: string[]; sorties: string; voyage?: string; highlight?: boolean }
 export const PROGRAMME_ANNUEL: Month[] = [
-  { m: 'Octobre', y: '2026', formation: ['Intensification de la formation', 'Présence de l’international ivoirien Emmanuel Eboué', 'Évaluations par catégorie'], sorties: 'Entraînements et matchs internes entre académies' },
+  { m: 'Octobre', y: '2026', formation: ['Intensification de la formation', 'Visite d’Emmanuel Eboué, ancien international ivoirien invité', 'Évaluations par catégorie'], sorties: 'Entraînements et matchs internes entre académies' },
   { m: 'Novembre', y: '2026', formation: ['Formation spéciale avec le coach national des U20 des Éléphants', 'Séances techniques et tactiques'], sorties: 'Échanges avec le coach des U20 à la DTN de Bingerville', voyage: 'Sortie par car à la Direction technique nationale, Bingerville' },
   { m: 'Décembre', y: '2026', formation: ['Tournoi de fin d’année', 'Renforcement technique', 'Activités éducatives'], sorties: 'Terrain conventionnel, match inter-académie et détection', voyage: 'Voyage par car à Bouaké : matchs, détection et immersion', highlight: true },
   { m: 'Janvier', y: '2027', formation: ['Reprise et évaluations', 'Plan de progression par catégorie'], sorties: 'Terrain conventionnel, match inter-académie et détection' },
