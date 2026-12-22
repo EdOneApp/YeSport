@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { OfferCard, PageHero } from '../components/ui'
 import { PROGRAMMES } from '../data/programmes'
 import { SITE, fcfa, waLink } from '../lib/config'
+import { photo } from '../data/media'
 
 type Dossier = { ref: string; date: string; player: string; programme: string }
 const KEY = 'yesport-dossiers'
@@ -76,15 +77,15 @@ export default function Inscription() {
 
   return (
     <>
-      <PageHero eyebrow="Inscriptions à l’académie" title="Rejoins" accent="la famille." intro="Remplis le dossier en quatre étapes. Il est envoyé à YESPORT sur WhatsApp, qui te recontacte pour confirmer l’inscription et le premier entraînement." />
+      <PageHero eyebrow="Inscriptions à l’académie" image={photo('entrainement-blanc-2').src} title="Rejoins" accent="la famille." intro="Remplis le dossier en quatre étapes. Il est envoyé à YESPORT sur WhatsApp, qui te recontacte pour confirmer l’inscription et le premier entraînement." />
       <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-28 sm:px-8 lg:grid-cols-[1.4fr_0.9fr]">
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 sm:p-10">
+        <div className="rounded-[2rem] border border-ink/10 bg-white p-6 sm:p-10">
           {done ? (
             <div className="py-10 text-center">
               <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange text-4xl">✓</div>
               <h2 className="mt-6 font-display text-5xl">Dossier prêt</h2>
-              <p className="mt-3 text-white/70">Référence <strong className="text-white">{done.ref}</strong>. WhatsApp s’est ouvert avec ton dossier : appuie sur Envoyer, puis joins les documents demandés dans la même conversation.</p>
-              <p className="mt-2 text-sm text-white/50">WhatsApp ne s’est pas ouvert ? Appelle le {SITE.phones[0].label} ou le {SITE.phones[1].label}.</p>
+              <p className="mt-3 text-ink/70">Référence <strong className="text-ink">{done.ref}</strong>. WhatsApp s’est ouvert avec ton dossier : appuie sur Envoyer, puis joins les documents demandés dans la même conversation.</p>
+              <p className="mt-2 text-sm text-ink/50">WhatsApp ne s’est pas ouvert ? Appelle le {SITE.phones[0].label} ou le {SITE.phones[1].label}.</p>
               <button className="btn btn-ghost mt-8" onClick={() => { setDone(null); setStep(0) }}>Inscrire un autre enfant</button>
             </div>
           ) : (
@@ -92,8 +93,8 @@ export default function Inscription() {
               <ol className="mb-10 grid grid-cols-4 gap-2">
                 {steps.map((s, i) => (
                   <li key={s}>
-                    <div className={`h-1.5 rounded-full transition ${i <= step ? 'bg-orange' : 'bg-white/10'}`} />
-                    <p className={`mt-2 hidden text-xs font-semibold sm:block ${i === step ? 'text-white' : 'text-white/40'}`}>{i + 1}. {s}</p>
+                    <div className={`h-1.5 rounded-full transition ${i <= step ? 'bg-orange' : 'bg-ink/10'}`} />
+                    <p className={`mt-2 hidden text-xs font-semibold sm:block ${i === step ? 'text-ink' : 'text-ink/40'}`}>{i + 1}. {s}</p>
                   </li>
                 ))}
               </ol>
@@ -124,13 +125,13 @@ export default function Inscription() {
                     <div className="sm:col-span-2"><F id="health" label="Informations de santé utiles à l’encadrement (facultatif)"><textarea id="health" rows={3} className="field" placeholder="Allergie, asthme… (partagé uniquement avec YESPORT)" value={d.health} onChange={up('health')} /></F></div>
                     <div className="sm:col-span-2">
                       <p className="lbl">Documents</p>
-                      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/25 p-6 text-center text-sm text-white/60 hover:border-orange">
+                      <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-ink/25 p-6 text-center text-sm text-ink/60 hover:border-orange">
                         <input type="file" multiple accept="image/*,.pdf" className="sr-only" onChange={e => setFiles(Array.from(e.target.files || []).map(f => f.name))} />
                         <span className="text-2xl">⇪</span>
                         Extrait de naissance, photo d’identité, certificat médical
-                        <span className="text-xs text-white/40">Les fichiers restent sur ton appareil : tu les joins ensuite dans la conversation WhatsApp.</span>
+                        <span className="text-xs text-ink/40">Les fichiers restent sur ton appareil : tu les joins ensuite dans la conversation WhatsApp.</span>
                       </label>
-                      {files.length > 0 && <ul className="mt-3 space-y-1 text-sm text-white/70">{files.map(f => <li key={f}>📎 {f}</li>)}</ul>}
+                      {files.length > 0 && <ul className="mt-3 space-y-1 text-sm text-ink/70">{files.map(f => <li key={f}>📎 {f}</li>)}</ul>}
                     </div>
                   </>}
                   {step === 3 && <>
@@ -138,11 +139,11 @@ export default function Inscription() {
                       <option value="">À définir avec l’encadrement</option>{PROGRAMMES.map(p => <option key={p.slug} value={p.slug}>{p.name} · {p.ages}</option>)}
                     </select></F></div>
                     <div className="sm:col-span-2"><F id="how" label="Comment as-tu connu YESPORT ?"><select id="how" className="field" value={d.how} onChange={up('how')}><option value="">—</option><option>Facebook</option><option>Instagram</option><option>YouTube</option><option>Bouche-à-oreille</option><option>Affiche</option><option>Autre</option></select></F></div>
-                    <div className="space-y-3 rounded-2xl bg-white/5 p-5 text-sm sm:col-span-2">
+                    <div className="space-y-3 rounded-2xl bg-ink/5 p-5 text-sm sm:col-span-2">
                       <p className="font-bold">Récapitulatif</p>
                       <p>{d.first} {d.last}{age !== null && `, ${age} ans`} · {prog ? `${prog.name} (${prog.ages})` : 'Programme à définir'}</p>
                       <p>Parent : {d.gFirst} {d.gLast} · {d.phone}</p>
-                      <p className="text-gold">Offre Noël : {fcfa(SITE.offer.registration)} d’inscription, puis {fcfa(SITE.offer.monthly)} par mois.</p>
+                      <p className="text-[#9a6b00]">Offre Noël : {fcfa(SITE.offer.registration)} d’inscription, puis {fcfa(SITE.offer.monthly)} par mois.</p>
                     </div>
                     <label className="flex gap-3 text-sm sm:col-span-2"><input type="checkbox" checked={d.consent} onChange={e => setD({ ...d, consent: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#f26a1b]" required />Je suis le parent ou le tuteur légal de l’enfant et j’accepte que ces informations soient transmises à YESPORT pour traiter l’inscription. *</label>
                     <label className="flex gap-3 text-sm sm:col-span-2"><input type="checkbox" checked={d.photo} onChange={e => setD({ ...d, photo: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[#f26a1b]" />J’autorise YESPORT à publier des photos ou vidéos de l’enfant (facultatif).</label>
@@ -158,18 +159,18 @@ export default function Inscription() {
         </div>
         <aside className="space-y-6">
           <OfferCard compact />
-          <div className="rounded-[2rem] border border-white/10 p-6">
+          <div className="rounded-[2rem] border border-ink/10 p-6">
             <p className="font-display text-3xl">Suivi de dossier</p>
-            {dossiers.length === 0 ? <p className="mt-3 text-sm text-white/60">Tes dossiers envoyés depuis cet appareil apparaîtront ici.</p> : (
+            {dossiers.length === 0 ? <p className="mt-3 text-sm text-ink/60">Tes dossiers envoyés depuis cet appareil apparaîtront ici.</p> : (
               <ul className="mt-4 space-y-3">{dossiers.map(x => (
-                <li key={x.ref} className="rounded-2xl bg-white/5 p-4 text-sm">
-                  <div className="flex justify-between"><strong>{x.ref}</strong><span className="text-white/50">{x.date}</span></div>
-                  <p className="mt-1 text-white/70">{x.player} · {x.programme}</p>
-                  <p className="mt-2 inline-flex rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-gold">Envoyé · en attente de confirmation YESPORT</p>
+                <li key={x.ref} className="rounded-2xl bg-ink/5 p-4 text-sm">
+                  <div className="flex justify-between"><strong>{x.ref}</strong><span className="text-ink/50">{x.date}</span></div>
+                  <p className="mt-1 text-ink/70">{x.player} · {x.programme}</p>
+                  <p className="mt-2 inline-flex rounded-full bg-gold/15 px-3 py-1 text-xs font-bold text-[#9a6b00]">Envoyé · en attente de confirmation YESPORT</p>
                 </li>
               ))}</ul>
             )}
-            <p className="mt-4 text-xs text-white/40">Le suivi en temps réel (statut mis à jour par l’académie) arrive avec l’espace membre, en phase 2.</p>
+            <p className="mt-4 text-xs text-ink/40">Le suivi en temps réel (statut mis à jour par l’académie) arrive avec l’espace membre, en phase 2.</p>
           </div>
         </aside>
       </section>

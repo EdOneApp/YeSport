@@ -1,11 +1,13 @@
-// Contenus éditoriaux D'EXEMPLE (actualités, talents, staff, témoignages) : à remplacer par les vrais contenus du client.
-export const NEWS = [
-  { id: 'offre-noel', cat: 'Annonce officielle', date: 'Décembre 2026', title: 'Offre spéciale cadeaux de Noël : les inscriptions sont ouvertes', excerpt: 'Inscription à 100 000 FCFA puis 35 000 FCFA par mois. Offrez à votre enfant une saison de football encadrée.', real: true },
-  { id: 'tournoi', cat: 'Tournoi', date: 'À venir', title: '[Exemple] Tournoi inter-catégories de fin d’année', excerpt: 'Texte d’exemple : présentez ici le prochain tournoi, ses dates et le lieu.' },
-  { id: 'resultats', cat: 'Résultats', date: 'À venir', title: '[Exemple] Résultats du week-end', excerpt: 'Texte d’exemple : scores et faits marquants des rencontres de chaque catégorie.' },
-  { id: 'interview', cat: 'Interview', date: 'À venir', title: '[Exemple] Rencontre avec le directeur technique', excerpt: 'Texte d’exemple : la vision de la formation chez YESPORT.' },
-  { id: 'stage', cat: 'Événement', date: 'À venir', title: '[Exemple] Stage de vacances', excerpt: 'Texte d’exemple : programme, dates et modalités du stage.' },
-  { id: 'video', cat: 'Vidéo', date: 'À venir', title: '[Exemple] Les coulisses d’une séance', excerpt: 'Texte d’exemple : une vidéo de la chaîne YouTube YESPORT ACADEMY.' },
+// Contenus éditoriaux D'EXEMPLE (talents, staff, témoignages) : à remplacer par les vrais contenus du client.
+export type News = { id: string; cat: string; date: string; title: string; excerpt: string; real?: boolean; poster?: string; link?: string }
+// Actualités réelles, reprises des affiches YESPORT.
+export const NEWS: News[] = [
+  { id: 'offre-noel', cat: 'Annonce officielle', date: 'Décembre 2026', title: 'Offre spéciale cadeaux de Noël : les inscriptions sont ouvertes', excerpt: 'Inscription à 100 000 FCFA puis 35 000 FCFA par mois. Offrez à votre enfant une saison de football encadrée.', real: true, poster: 'offre-noel', link: '/inscriptions' },
+  { id: 'belgique', cat: 'Stage international', date: '30 juillet 2027', title: 'Stage international en Belgique avec Golden Foot Academy', excerpt: '14 jours pour les 7 à 15 ans : entraînements, matchs amicaux, détection et visite du RSC Anderlecht.', real: true, poster: 'stage-belgique-2027', link: '/programmes#belgique' },
+  { id: 'documents', cat: 'Infos parents', date: 'Stage Belgique 2027', title: 'Les documents à préparer pour le voyage en Belgique', excerpt: 'Autorisation parentale légalisée, pièces d’identité, acte de naissance, preuve de scolarité et justificatifs de ressources.', real: true, poster: 'documents-voyage-belgique', link: '/programmes#documents' },
+  { id: 'programme', cat: 'Saison 2026-2027', date: 'Octobre 2026 à décembre 2027', title: 'Le programme annuel 2026-2027 est en ligne', excerpt: 'Internationaux ivoiriens invités, coach des U20, voyages à Bouaké, Yamoussoukro, en Belgique et au Maroc.', real: true, poster: 'programme-annuel-2026-2027', link: '/programmes#annuel' },
+  { id: 'talents', cat: 'Programme jeunesse', date: 'Collectivités', title: 'YESPORT Talents de ma commune', excerpt: 'Un programme pour 50 jeunes de 7 à 17 ans par commune : sport, réussite scolaire, citoyenneté et talents.', real: true, poster: 'talents-ma-commune', link: '/talents#commune' },
+  { id: 'academie', cat: 'Académie', date: 'Toute l’année', title: 'YESPORT Academy, de 5 à 15 ans', excerpt: 'Plus qu’une académie, une famille ! Les inscriptions sont ouvertes pour toutes les catégories.', real: true, poster: 'affiche-5-15-ans', link: '/academie' },
 ]
 
 export const COACHES = [

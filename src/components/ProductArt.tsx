@@ -94,3 +94,10 @@ export function ProductArt({ art, color = '#ffffff', className = '' }: { art: Pr
     </svg>
   )
 }
+
+// Visuel produit : la vraie photo quand le coloris en a une, sinon le dessin vectoriel.
+export function ProductVisual({ p, color, className = '', small = false }: { p: { art: Product['art']; colors: { name: string; hex: string; img?: string }[] }; color?: string; className?: string; small?: boolean }) {
+  const c = p.colors.find(x => x.name === color) || p.colors[0]
+  if (c?.img) return <img src={small ? c.img.replace('.jpg', '-sm.jpg') : c.img} alt="" loading="lazy" className={`object-contain ${className}`} />
+  return <ProductArt art={p.art} color={c?.hex} className={className} />
+}

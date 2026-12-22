@@ -2,7 +2,7 @@
 export type Category = 'Maillots' | 'Chaussures' | 'Ballons' | 'Entraînement' | 'Survêtements' | 'Chaussettes' | 'Protège-tibias' | 'Gants' | 'Sacs' | 'Accessoires'
 export type Product = {
   id: string; name: string; category: Category; price: number; oldPrice?: number
-  colors: { name: string; hex: string }[]; sizes: string[]; stock: number
+  colors: { name: string; hex: string; img?: string }[]; sizes: string[]; stock: number
   badge?: string; desc: string; art: 'jersey' | 'boot' | 'ball' | 'tee' | 'tracksuit' | 'sock' | 'shin' | 'glove' | 'bag' | 'bottle'
   view3d?: boolean
 }
@@ -13,7 +13,20 @@ const shoes = ['32', '34', '36', '38', '40', '42', '44']
 
 export const CATEGORIES: Category[] = ['Maillots', 'Chaussures', 'Ballons', 'Entraînement', 'Survêtements', 'Chaussettes', 'Protège-tibias', 'Gants', 'Sacs', 'Accessoires']
 
+const tee = (f: string) => `${import.meta.env.BASE_URL}media/boutique/${f}.jpg`
+
 export const PRODUCTS: Product[] = [
+  // T-shirt réel YESPORT « Built Different » (visuels fournis par le client, prix à confirmer).
+  { id: 'tshirt-built-different', name: 'T-shirt YESPORT Built Different', category: 'Entraînement', price: 10000, sizes: [...kids, ...adult], stock: 30, badge: 'Nouveau', art: 'tee',
+    desc: 'Le t-shirt officiel YESPORT « Built Different », logo devant et grand visuel au dos. Six coloris. Prix d’exemple, à confirmer.',
+    colors: [
+      { name: 'Blanc / Orange & Bleu', hex: '#ffffff', img: tee('tshirt-blanc-orange-bleu') },
+      { name: 'Noir / Orange & Bleu', hex: '#111111', img: tee('tshirt-noir-orange-bleu') },
+      { name: 'Blanc / Jaune', hex: '#f5f0d8', img: tee('tshirt-blanc-jaune') },
+      { name: 'Noir / Jaune', hex: '#1a1a12', img: tee('tshirt-noir-jaune') },
+      { name: 'Blanc / Rouge', hex: '#f7e4e4', img: tee('tshirt-blanc-rouge') },
+      { name: 'Noir / Rose', hex: '#1a1216', img: tee('tshirt-noir-rose') },
+    ] },
   { id: 'maillot-domicile', name: 'Maillot YESPORT Domicile', category: 'Maillots', price: 15000, colors: [{ name: 'Blanc / Orange', hex: '#ffffff' }], sizes: [...kids, ...adult], stock: 24, badge: 'Officiel', art: 'jersey', desc: 'Le maillot de l’académie, blanc et orange, tissu respirant.' },
   { id: 'maillot-exterieur', name: 'Maillot YESPORT Extérieur', category: 'Maillots', price: 15000, colors: [{ name: 'Bleu nuit', hex: '#0a1d52' }], sizes: [...kids, ...adult], stock: 12, art: 'jersey', desc: 'Version bleu nuit pour les déplacements.' },
   { id: 'maillot-gardien', name: 'Maillot Gardien', category: 'Maillots', price: 17000, colors: [{ name: 'Orange', hex: '#f26a1b' }, { name: 'Or', hex: '#e5b23a' }], sizes: [...kids, ...adult], stock: 6, art: 'jersey', desc: 'Manches longues avec protections aux coudes.' },

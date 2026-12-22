@@ -13,13 +13,14 @@ const ProductPage = lazy(() => import('./pages/Boutique').then(m => ({ default: 
 const Inscription = lazy(() => import('./pages/Inscription'))
 const Partenaires = lazy(() => import('./pages/Partenaires'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Galerie = lazy(() => import('./pages/Galerie'))
 
 function NotFound() {
   return (
     <section className="mx-auto flex min-h-[80svh] max-w-3xl flex-col items-center justify-center px-5 text-center">
       <p className="font-display text-[10rem] leading-none text-orange">404</p>
       <p className="font-display text-4xl">Hors-jeu !</p>
-      <p className="mt-3 text-white/60">Cette page n’existe pas.</p>
+      <p className="mt-3 text-ink/60">Cette page n’existe pas.</p>
       <Link to="/" className="btn btn-primary mt-8">Retour à l’accueil</Link>
     </section>
   )
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/installations" element={<Installations />} />
           <Route path="/talents" element={<Talents />} />
           <Route path="/actualites" element={<Actualites />} />
+          <Route path="/galerie" element={<Galerie />} />
           <Route path="/boutique" element={<Boutique />} />
           <Route path="/boutique/:id" element={<ProductPage />} />
           <Route path="/inscriptions" element={<Inscription />} />

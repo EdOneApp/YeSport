@@ -48,8 +48,8 @@ function skillPose(): PlayerPose {
 export function SkillScene({ active }: { active: boolean }) {
   return (
     <Canvas dpr={[1, 1.75]} frameloop={active ? 'always' : 'never'} shadows camera={{ fov: 40, position: [0, 1.6, 5] }}>
-      <color attach="background" args={['#040b24']} />
-      <fog attach="fog" args={['#040b24', 6, 22]} />
+      <color attach="background" args={['#eef3fb']} />
+      <fog attach="fog" args={['#eef3fb', 6, 22]} />
       <ambientLight intensity={0.25} />
       <spotLight position={[0, 9, 2]} angle={0.45} penumbra={0.8} intensity={260} castShadow color="#fff1dc" />
       <pointLight position={[-4, 2, -2]} intensity={30} color="#f26a1b" />
@@ -82,9 +82,9 @@ export function FacilityScene({ active }: { active: boolean }) {
   const [hover, setHover] = useState<number | null>(null)
   return (
     <Canvas dpr={[1, 1.5]} frameloop={active ? 'always' : 'never'} camera={{ fov: 45, position: [55, 38, 60] }}>
-      <color attach="background" args={['#040b24']} />
-      <fog attach="fog" args={['#040b24', 60, 190]} />
-      <hemisphereLight args={['#9db4ff', '#0b2a12', 0.7]} />
+      <color attach="background" args={['#e4ecf8']} />
+      <fog attach="fog" args={['#e4ecf8', 60, 190]} />
+      <hemisphereLight args={['#ffffff', '#3d6b3a', 1.1]} />
       <directionalLight position={[-20, 40, 20]} intensity={2} />
       <Pitch receiveShadow={false} />
       <Goal z={52.5} /><Goal z={-52.5} flip />
@@ -101,7 +101,7 @@ export function FacilityScene({ active }: { active: boolean }) {
               <span className="relative inline-flex h-3 w-3 rounded-full bg-orange ring-2 ring-white" />
             </span>
             <span className={`glass rounded-full px-3 py-1 text-xs font-semibold transition ${hover === i ? 'opacity-100' : 'opacity-80'}`}>
-              {s.t}{hover === i && <span className="ml-2 font-normal text-white/70">· {s.d}</span>}
+              {s.t}{hover === i && <span className="ml-2 font-normal text-ink/70">· {s.d}</span>}
             </span>
           </button>
         </Html>

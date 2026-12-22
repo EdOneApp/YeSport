@@ -6,7 +6,7 @@ import { SITE, fcfa, waLink } from '../lib/config'
 import { ScrollTrigger, getLenis, initSmoothScroll, scrollToTop } from '../lib/motion'
 import { cartTotals, orderMessage, shop, useShop } from '../lib/store'
 import { Logo } from './Logo'
-import { ProductArt } from './ProductArt'
+import { ProductVisual } from './ProductArt'
 
 export const NAV = [
   { to: '/', label: 'Accueil' },
@@ -14,6 +14,7 @@ export const NAV = [
   { to: '/programmes', label: 'Programmes' },
   { to: '/installations', label: 'Installations' },
   { to: '/talents', label: 'Talents' },
+  { to: '/galerie', label: 'Galerie' },
   { to: '/actualites', label: 'Actualités' },
   { to: '/boutique', label: 'Boutique' },
   { to: '/partenaires', label: 'Partenaires' },
@@ -39,19 +40,19 @@ function Header() {
         <Link to="/" aria-label="YESPORT Academy, accueil"><Logo compact={scrolled} /></Link>
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Navigation principale">
           {NAV.slice(1).map(n => (
-            <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-full px-3 py-2 text-sm font-semibold transition ${isActive ? 'bg-white/10 text-white' : 'text-white/70 hover:text-white'}`}>{n.label}</NavLink>
+            <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-full px-2.5 py-2 text-[0.84rem] font-semibold transition ${isActive ? 'bg-ink/10 text-ink' : 'text-ink/70 hover:text-ink'}`}>{n.label}</NavLink>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={() => shop.open(true)} className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition hover:bg-white/10" aria-label={`Panier (${count} article${count > 1 ? 's' : ''})`}>
+          <button onClick={() => shop.open(true)} className="relative flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 transition hover:bg-ink/10" aria-label={`Panier (${count} article${count > 1 ? 's' : ''})`}>
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7a3 3 0 016 0" /></svg>
             {count > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange px-1 text-[0.65rem] font-bold">{count}</span>}
           </button>
           <Link to="/inscriptions" className="btn btn-primary hidden !py-2.5 sm:inline-flex">S’inscrire</Link>
-          <button onClick={() => setOpen(o => !o)} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 xl:hidden" aria-label="Menu" aria-expanded={open}>
+          <button onClick={() => setOpen(o => !o)} className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 xl:hidden" aria-label="Menu" aria-expanded={open}>
             <span className="relative block h-3 w-5">
-              <span className={`absolute left-0 h-0.5 w-5 bg-white transition ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-              <span className={`absolute left-0 h-0.5 w-5 bg-white transition ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+              <span className={`absolute left-0 h-0.5 w-5 bg-ink transition ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 h-0.5 w-5 bg-ink transition ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
             </span>
           </button>
         </div>
@@ -59,16 +60,16 @@ function Header() {
       <AnimatePresence>
         {open && (
           <motion.div initial={{ clipPath: 'circle(0% at 95% 4%)' }} animate={{ clipPath: 'circle(150% at 95% 4%)' }} exit={{ clipPath: 'circle(0% at 95% 4%)' }} transition={{ duration: 0.7, ease: [0.7, 0, 0.2, 1] }}
-            className="fixed inset-0 -z-10 flex flex-col justify-between overflow-y-auto bg-navy px-6 pb-10 pt-28">
+            className="fixed inset-0 -z-10 flex flex-col justify-between overflow-y-auto bg-white px-6 pb-10 pt-28">
             <nav className="flex flex-col">
               {NAV.map((n, i) => (
                 <motion.div key={n.to} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15 + i * 0.04 }}>
-                  <NavLink to={n.to} className={({ isActive }) => `block border-b border-white/10 py-3 font-display text-4xl ${isActive ? 'text-orange' : 'text-white'}`}>{n.label}</NavLink>
+                  <NavLink to={n.to} className={({ isActive }) => `block border-b border-ink/10 py-3 font-display text-4xl ${isActive ? 'text-orange' : 'text-ink'}`}>{n.label}</NavLink>
                 </motion.div>
               ))}
               <NavLink to="/inscriptions" className="mt-6 btn btn-primary justify-center">Inscriptions à l’académie</NavLink>
             </nav>
-            <div className="mt-8 text-sm text-white/60">{SITE.phones.map(p => <a key={p.tel} className="block" href={`tel:${p.tel}`}>{p.label}</a>)}</div>
+            <div className="mt-8 text-sm text-ink/60">{SITE.phones.map(p => <a key={p.tel} className="block" href={`tel:${p.tel}`}>{p.label}</a>)}</div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -78,11 +79,11 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-navy">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-navy text-white">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Logo />
+            <div className="inline-block rounded-2xl bg-white px-4 py-3"><Logo /></div>
             <p className="mt-5 max-w-sm text-white/65">{SITE.slogan} Académie de football et boutique d’équipements sportifs, à {SITE.location}.</p>
             <div className="mt-6 flex gap-3">
               {SITE.socials.map(s => (
@@ -92,7 +93,7 @@ function Footer() {
           </div>
           <div>
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-orange">Académie</p>
-            {NAV.slice(1, 6).map(n => <Link key={n.to} to={n.to} className="block py-1.5 text-white/70 hover:text-white">{n.label}</Link>)}
+            {NAV.slice(1, 7).map(n => <Link key={n.to} to={n.to} className="block py-1.5 text-white/70 hover:text-white">{n.label}</Link>)}
             <Link to="/inscriptions" className="block py-1.5 text-white/70 hover:text-white">Inscriptions</Link>
           </div>
           <div>
@@ -137,13 +138,13 @@ function CartDrawer() {
         <motion.div className="fixed inset-0 z-[70]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => shop.open(false)} />
           <motion.aside initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 30, stiffness: 260 }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-navy shadow-2xl" role="dialog" aria-label="Panier" data-lenis-prevent>
-            <div className="flex items-center justify-between border-b border-white/10 p-5">
+            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl" role="dialog" aria-label="Panier" data-lenis-prevent>
+            <div className="flex items-center justify-between border-b border-ink/10 p-5">
               <p className="font-display text-3xl">{step === 'cart' ? 'Mon panier' : 'Ma commande'}</p>
-              <button onClick={() => shop.open(false)} className="h-10 w-10 rounded-full border border-white/15" aria-label="Fermer">✕</button>
+              <button onClick={() => shop.open(false)} className="h-10 w-10 rounded-full border border-ink/15" aria-label="Fermer">✕</button>
             </div>
             {cart.length === 0 ? (
-              <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center text-white/60">
+              <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center text-ink/60">
                 <p>Ton panier est vide.</p>
                 <Link to="/boutique" onClick={() => shop.open(false)} className="btn btn-primary">Voir la boutique</Link>
               </div>
@@ -152,15 +153,14 @@ function CartDrawer() {
                 <div className="flex-1 space-y-3 overflow-y-auto p-5">
                   {cart.map((l, i) => {
                     const p = PRODUCTS.find(x => x.id === l.id)!
-                    const hex = p.colors.find(c => c.name === l.color)?.hex
                     return (
-                      <div key={i} className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-3">
-                        <div className="h-20 w-20 shrink-0 rounded-xl bg-gradient-to-br from-royal/40 to-night p-2"><ProductArt art={p.art} color={hex} /></div>
+                      <div key={i} className="flex gap-4 rounded-2xl border border-ink/10 bg-ink/5 p-3">
+                        <div className="h-20 w-20 shrink-0 rounded-xl bg-gradient-to-br from-royal/15 to-white p-2"><ProductVisual p={p} color={l.color} small className="h-full w-full" /></div>
                         <div className="flex-1">
                           <p className="font-semibold leading-tight">{p.name}</p>
-                          <p className="text-xs text-white/55">{l.size} · {l.color}</p>
+                          <p className="text-xs text-ink/55">{l.size} · {l.color}</p>
                           <div className="mt-2 flex items-center justify-between">
-                            <div className="flex items-center rounded-full border border-white/15">
+                            <div className="flex items-center rounded-full border border-ink/15">
                               <button className="h-8 w-8" onClick={() => shop.setQty(i, l.qty - 1)} aria-label="Retirer un">−</button>
                               <span className="w-6 text-center text-sm">{l.qty}</span>
                               <button className="h-8 w-8" onClick={() => shop.setQty(i, l.qty + 1)} aria-label="Ajouter un">+</button>
@@ -172,16 +172,16 @@ function CartDrawer() {
                     )
                   })}
                 </div>
-                <div className="space-y-3 border-t border-white/10 p-5">
+                <div className="space-y-3 border-t border-ink/10 p-5">
                   <div className="flex gap-2">
                     <input className="field !py-2.5" placeholder="Code promo" value={promo} onChange={e => setPromo(e.target.value)} aria-label="Code promo" />
                   </div>
-                  {promo && !t.rate && <p className="text-xs text-white/50">Code non reconnu.</p>}
-                  <div className="flex justify-between text-white/70"><span>Sous-total</span><span>{fcfa(t.sub)}</span></div>
-                  {t.discount > 0 && <div className="flex justify-between text-gold"><span>Réduction</span><span>−{fcfa(t.discount)}</span></div>}
+                  {promo && !t.rate && <p className="text-xs text-ink/50">Code non reconnu.</p>}
+                  <div className="flex justify-between text-ink/70"><span>Sous-total</span><span>{fcfa(t.sub)}</span></div>
+                  {t.discount > 0 && <div className="flex justify-between text-[#9a6b00]"><span>Réduction</span><span>−{fcfa(t.discount)}</span></div>}
                   <div className="flex justify-between text-xl font-bold"><span>Total</span><span>{fcfa(t.total)}</span></div>
                   <button className="btn btn-primary w-full justify-center" onClick={() => setStep('info')}>Commander</button>
-                  <p className="text-center text-xs text-white/45">Prix d’exemple. La commande est confirmée avec YESPORT sur WhatsApp, paiement à la livraison ou par Mobile Money.</p>
+                  <p className="text-center text-xs text-ink/45">Prix d’exemple. La commande est confirmée avec YESPORT sur WhatsApp, paiement à la livraison ou par Mobile Money.</p>
                 </div>
               </>
             ) : (
@@ -197,7 +197,7 @@ function CartDrawer() {
                 <div className="mt-auto space-y-3">
                   <div className="flex justify-between text-xl font-bold"><span>Total</span><span>{fcfa(t.total)}</span></div>
                   <button className="btn btn-primary w-full justify-center" type="submit">Envoyer ma commande sur WhatsApp</button>
-                  <button type="button" className="w-full text-sm text-white/60 underline" onClick={() => setStep('cart')}>← Retour au panier</button>
+                  <button type="button" className="w-full text-sm text-ink/60 underline" onClick={() => setStep('cart')}>← Retour au panier</button>
                 </div>
               </form>
             )}
